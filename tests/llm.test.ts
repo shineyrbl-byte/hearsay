@@ -71,3 +71,10 @@ test('parseJsonLoose pulls JSON out of chatty output', () => {
   assert.deepEqual(parseJsonLoose('Here:\n```json\n{"a":1}\n```'), { a: 1 });
   assert.equal(parseJsonLoose('nothing'), null);
 });
+
+test('short retry-after on 429 waits and retries the same model', async () => {
+  script = [() => new Response('slow down', { status: 429, headers: { 'retry-after': '0.01' } }), ok('{"items":[]}')];
+  const d = await (await handler(req(extract))).json();
+  assert.equal(d.model, 'llama-3.3-70b-versatile');
+  assert.equal(calls.length, 2);
+});

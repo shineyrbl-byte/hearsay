@@ -68,14 +68,14 @@ export function parseJsonLoose(s: string): unknown {
   return null;
 }
 
-async function callModel(key: string, model: string, messages: unknown[]): Promise<{ ok: true; data: unknown; usage?: unknown } | { ok: false; status: number; error: string }> {
+async function callModel(key: string, model: string, messages: unknown[]): Promise<{ ok: true; data: unknown; usage?: unknown } | { ok: false; status: number; error: string; retryAfter?: number }> {
   const r = await fetch(`${BASE}/chat/completions`, {
     method: 'POST',
     headers: { authorization: `Bearer ${key}`, 'content-type': 'application/json' },
     body: JSON.stringify({ model, messages, temperature: 0.1, response_format: { type: 'json_object' }, max_tokens: 4096 }),
     signal: AbortSignal.timeout(45_000),
   });
-  if (!r.ok) return { ok: false, status: r.status, error: (await r.text()).slice(0, 300) };
+  if (!r.ok) return { ok: false, status: r.status, error: (await r.text()).slice(0, 300), retryAfter: Number(r.headers.get('retry-after')) || 0 };
   const d = (await r.json()) as { choices?: { message?: { content?: string } }[]; usage?: unknown };
   const data = parseJsonLoose(d.choices?.[0]?.message?.content ?? '');
   if (!data) return { ok: false, status: 422, error: 'Model returned invalid JSON' };
@@ -95,12 +95,17 @@ export default async function handler(req: Request): Promise<Response> {
   const messages = buildMessages(body);
   const tried: string[] = [];
   for (const model of MODELS) {
-    // Each model gets two attempts: the second one after invalid JSON. Rate limits / missing models skip to the next model.
+    // Each model gets two attempts: the second after invalid JSON, or after a short rate-limit wait (free tier TPM caps).
+    // Anything else (long rate limit, missing model, outage) skips to the next free model.
     for (let attempt = 0; attempt < 2; attempt++) {
       const res = await callModel(key, model, messages);
       if (res.ok) return json({ model, attempts: tried.length + 1, usage: res.usage, data: res.data });
       tried.push(`${model}: ${res.status}`);
       if (res.status === 401) return json({ error: 'The model key was rejected.', code: 'bad-key' }, 401);
+      if (res.status === 429 && attempt === 0 && res.retryAfter && res.retryAfter <= 8) {
+        await new Promise((r) => setTimeout(r, res.retryAfter! * 1000));
+        continue;
+      }
       if (res.status !== 422) break;
     }
   }

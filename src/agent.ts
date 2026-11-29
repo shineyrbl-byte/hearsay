@@ -36,6 +36,16 @@ async function llm(body: unknown, key?: string): Promise<LlmOk> {
 
 const now = () => performance.now();
 
+/** Run at most `n` tasks at once (free-tier tokens-per-minute caps), preserving order. */
+export async function mapLimit<T, R>(xs: T[], n: number, f: (x: T) => Promise<R>): Promise<R[]> {
+  const out: R[] = new Array(xs.length);
+  let next = 0;
+  await Promise.all(Array.from({ length: Math.min(n, xs.length) }, async () => {
+    while (next < xs.length) { const i = next++; out[i] = await f(xs[i]); }
+  }));
+  return out;
+}
+
 export async function analyse(interviews: Interview[], assumptions: Assumption[], opts: { useAi: boolean; key?: string; onStep?: (s: TraceStep) => void }): Promise<Analysis> {
   const trace: TraceStep[] = [];
   const push = (s: TraceStep) => { trace.push(s); opts.onStep?.(s); };
@@ -48,7 +58,7 @@ export async function analyse(interviews: Interview[], assumptions: Assumption[]
 
   if (opts.useAi) {
     try {
-      const results = await Promise.all(interviews.map(async (iv) => {
+      const results = await mapLimit(interviews, 2, async (iv) => {
         const t0 = now();
         const res = await llm({
           task: 'extract', assumptions,
@@ -61,7 +71,7 @@ export async function analyse(interviews: Interview[], assumptions: Assumption[]
         const items = ((res.data as { items?: RawItem[] })?.items ?? []).filter((x) => x && typeof x === 'object');
         push({ label: `Extract evidence: ${iv.title}`, ms: now() - t0, model: res.model, tokens: res.usage?.total_tokens, status: 'ok', detail: `${items.length} candidate quotes` });
         return items;
-      }));
+      });
       raw = results.flat();
       mode = 'ai';
     } catch (e) {
