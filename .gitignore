@@ -4,3 +4,13 @@ dist
 .vercel
 .env*
 video/raw*
+video/panels
+video/seg
+video/*.aiff
+video/*.wav
+video/*.mp4
+video/shots
+video/marks.json
+video/state.json
+video/thumbnail.png
+video/*.srt

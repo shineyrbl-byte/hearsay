@@ -1,0 +1,12 @@
+After five customer interviews, most founders remember the compliments and forget the facts. Hearsay is an AI agent that cross-examines your interviews, and leaves every decision to you.
+Making sense of interviews by hand takes hours: re-reading transcripts, tagging quotes, writing it up. And it is where bias wins. "Love it", and "I'd totally pay for that", feel like validation. They are not evidence.
+Paste the assumptions your startup rests on, and your transcripts. Here: five interviews about an app that chases late invoices for freelance designers. Hearsay runs only on free, open-weight models.
+Checkpoint one: the blind call. Before seeing anything, I record my gut. I think every assumption held up. Meanwhile, the agent reads all five interviews in eleven seconds, but the results stay hidden until I lock my calls.
+The evidence board. Every quote is proven word for word against the transcript, or thrown out. Code, not the model, scores each assumption. Losing two hours a month chasing payments? Mixed. Three interviewees say most clients pay on time, or their tools handle it.
+Would they pay ten euros a month? Three people said yes, but all three were hypotheticals, so they weigh zero. The only strong support is Maya's seventeen euro subscription, and Hearsay warns that it rests on a single interviewee.
+But Maya turned that tool's reminders off. So I challenge the tag. It no longer counts as support, and the verdict drops to: not enough evidence. The agent proposes. I decide.
+Hearsay audits me too: my leading question to Tom, my pitch to Lucas, and how much I talked. The trace shows every free model call, and every quote the grounding check rejected.
+Checkpoint two. Where my gut and the evidence clash, I accept, mark it for more interviews, or override. But an override needs a written reason.
+Finally: a decision log to share with my co-founder, and next-interview questions aimed at my weakest assumptions, checked against the same leading-question rules. About five hours of synthesis becomes about half an hour.
+Under the hood: a word-for-word grounding check, a rule guard so "I'd pay" can never count as money spent, deterministic scoring, and fallbacks from the big model, to a smaller one, to fully offline rules. Twenty-two quotes admitted. None invented. Zero euros.
+Hearsay. Your customer interviews, cross-examined. You make the call.
