@@ -18,14 +18,23 @@ const Q_RULES: { kind: QuestionFlagKind; re: RegExp; tip: string }[] = [
     tip: 'Past-focused, open question: this is how you get facts instead of opinions.' },
 ];
 
+/** First (most severe) matching rule for one question, or null. */
+export function flagText(text: string): Omit<QuestionFlag, 'turnId'> | null {
+  for (const r of Q_RULES) {
+    const m = text.match(r.re);
+    if (m) return { kind: r.kind, match: m[0], tip: r.tip };
+  }
+  return null;
+}
+
+export const BAD_QUESTION: QuestionFlagKind[] = ['leading', 'hypothetical', 'pitching'];
+
 export function flagQuestions(iv: Interview): QuestionFlag[] {
   const out: QuestionFlag[] = [];
   for (const t of iv.turns) {
     if (t.role !== 'founder') continue;
-    for (const r of Q_RULES) {
-      const m = t.text.match(r.re);
-      if (m) { out.push({ turnId: t.id, kind: r.kind, match: m[0], tip: r.tip }); break; } // first (most severe) rule wins
-    }
+    const f = flagText(t.text);
+    if (f) out.push({ turnId: t.id, ...f });
   }
   return out;
 }
