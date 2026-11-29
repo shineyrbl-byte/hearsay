@@ -1,4 +1,4 @@
-import { defineConfig, type Plugin } from 'vite';
+import { defineConfig, loadEnv, type Plugin } from 'vite';
 import handler from './api/llm.ts';
 
 // In dev, serve /api/llm from the same edge handler Vercel runs in production.
@@ -18,4 +18,8 @@ const api = (): Plugin => ({
   },
 });
 
-export default defineConfig({ plugins: [api()] });
+export default defineConfig(({ mode }) => {
+  // Make GROQ_API_KEY etc. from .env.local visible to the API handler in dev (server-side only, never bundled).
+  Object.assign(process.env, loadEnv(mode, process.cwd(), ''));
+  return { plugins: [api()] };
+});
