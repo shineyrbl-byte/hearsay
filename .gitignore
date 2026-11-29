@@ -14,3 +14,4 @@ video/marks.json
 video/state.json
 video/thumbnail.png
 video/*.srt
+__pycache__
