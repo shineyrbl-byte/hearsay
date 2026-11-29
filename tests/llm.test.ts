@@ -1,14 +1,15 @@
 // The model endpoint, with fetch stubbed: fallback chain, JSON repair retry, key handling, size cap.
 import { test, beforeEach } from 'node:test';
 import assert from 'node:assert/strict';
-import handler, { parseJsonLoose } from '../api/llm.ts';
+import handler, { chooseModels, parseJsonLoose } from '../api/llm.ts';
 
 let calls: { model: string }[] = [];
 let script: ((model: string) => Response)[] = [];
 beforeEach(() => {
   calls = []; script = [];
   process.env.GROQ_API_KEY = 'test-key';
-  globalThis.fetch = (async (_url: string, init: RequestInit) => {
+  globalThis.fetch = (async (url: string, init: RequestInit) => {
+    if (String(url).endsWith('/models')) return new Response('{}', { status: 500 }); // discovery unavailable → configured list
     const model = JSON.parse(String(init.body)).model;
     calls.push({ model });
     const next = script.shift();
@@ -77,4 +78,11 @@ test('short retry-after on 429 waits and retries the same model', async () => {
   const d = await (await handler(req(extract))).json();
   assert.equal(d.model, 'llama-3.3-70b-versatile');
   assert.equal(calls.length, 2);
+});
+
+test('chooseModels keeps live configured models, then adds the best discovered ones', () => {
+  const avail = ['whisper-large-v3', 'openai/gpt-oss-20b', 'openai/gpt-oss-120b', 'llama-3.1-8b-instant', 'meta-llama/llama-guard-4-12b'];
+  assert.deepEqual(chooseModels(['llama-3.3-70b-versatile', 'llama-3.1-8b-instant'], avail),
+    ['llama-3.1-8b-instant', 'openai/gpt-oss-120b', 'openai/gpt-oss-20b']);
+  assert.deepEqual(chooseModels(['a', 'b'], null), ['a', 'b']);
 });

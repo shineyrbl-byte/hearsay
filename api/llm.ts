@@ -7,6 +7,32 @@ const BASE = process.env.LLM_BASE_URL || 'https://api.groq.com/openai/v1';
 const MODELS = (process.env.LLM_MODELS || 'llama-3.3-70b-versatile,llama-3.1-8b-instant').split(',').map((s) => s.trim());
 const MAX_CHARS = 60_000;
 
+// Providers retire model IDs. Rather than hard-fail, ask the provider which models exist and pick the best open-weight
+// chat models by preference. Order = quality first, then speed. Non-chat models (speech, guards) are excluded.
+const PREFER = [/llama-3\.3-70b/, /gpt-oss-120b/, /llama-4-maverick/, /llama-4-scout/, /qwen3?-?32b/, /kimi-k2/, /gpt-oss-20b/, /llama-3\.1-8b/, /llama/, /gemma/, /mistral|mixtral/];
+const NOT_CHAT = /whisper|guard|tts|embed|orpheus|playai|compound|vision-only|distil/i;
+let modelCache: { at: number; ids: string[] } | null = null;
+
+async function availableModels(key: string): Promise<string[] | null> {
+  if (modelCache && Date.now() - modelCache.at < 10 * 60_000) return modelCache.ids;
+  try {
+    const r = await fetch(`${BASE}/models`, { headers: { authorization: `Bearer ${key}` }, signal: AbortSignal.timeout(8_000) });
+    if (!r.ok) return null;
+    const d = (await r.json()) as { data?: { id: string; active?: boolean }[] };
+    const ids = (d.data ?? []).filter((m) => m.active !== false && !NOT_CHAT.test(m.id)).map((m) => m.id);
+    modelCache = { at: Date.now(), ids };
+    return ids;
+  } catch { return null; }
+}
+
+/** Configured models that still exist, then the best discovered ones; at most 3. */
+export function chooseModels(configured: string[], available: string[] | null): string[] {
+  if (!available) return configured;
+  const rank = (id: string) => { const i = PREFER.findIndex((re) => re.test(id)); return i < 0 ? 99 : i; };
+  const discovered = [...available].filter((id) => rank(id) < 99).sort((a, b) => rank(a) - rank(b));
+  return [...new Set([...configured.filter((m) => available.includes(m)), ...discovered])].slice(0, 3);
+}
+
 type Turn = { id: string; speaker: string; text: string };
 type ExtractReq = { task: 'extract'; assumptions: { id: string; text: string }[]; interview: { title: string; customerTurns: Turn[]; founderTurns?: Turn[] } };
 type QuestionsReq = { task: 'questions'; assumptions: { id: string; text: string; verdict: string; summary: string }[]; feedback?: string };
@@ -75,7 +101,7 @@ async function callModel(key: string, model: string, messages: unknown[]): Promi
     body: JSON.stringify({ model, messages, temperature: 0.1, response_format: { type: 'json_object' }, max_tokens: 4096 }),
     signal: AbortSignal.timeout(45_000),
   });
-  if (!r.ok) return { ok: false, status: r.status, error: (await r.text()).slice(0, 300), retryAfter: Number(r.headers.get('retry-after')) || 0 };
+  if (!r.ok) return { ok: false, status: r.status, error: (await r.text()).slice(0, 160), retryAfter: Number(r.headers.get('retry-after')) || 0 };
   const d = (await r.json()) as { choices?: { message?: { content?: string } }[]; usage?: unknown };
   const data = parseJsonLoose(d.choices?.[0]?.message?.content ?? '');
   if (!data) return { ok: false, status: 422, error: 'Model returned invalid JSON' };
@@ -83,6 +109,12 @@ async function callModel(key: string, model: string, messages: unknown[]): Promi
 }
 
 export default async function handler(req: Request): Promise<Response> {
+  if (req.method === 'GET') {
+    // Diagnostics for judges / maintainers: which free models this deployment will use. No secrets.
+    const key = process.env.GROQ_API_KEY;
+    if (!key) return json({ configured: false, models: [] });
+    return json({ configured: true, provider: BASE.replace(/^https?:\/\//, '').split('/')[0], models: chooseModels(MODELS, await availableModels(key)) });
+  }
   if (req.method !== 'POST') return json({ error: 'POST only' }, 405);
   const raw = await req.text();
   if (raw.length > MAX_CHARS) return json({ error: `Request too large (${raw.length} chars, max ${MAX_CHARS}). Analyse fewer or shorter interviews at once.` }, 413);
@@ -94,13 +126,14 @@ export default async function handler(req: Request): Promise<Response> {
 
   const messages = buildMessages(body);
   const tried: string[] = [];
-  for (const model of MODELS) {
+  const models = chooseModels(MODELS, await availableModels(key));
+  for (const model of models) {
     // Each model gets two attempts: the second after invalid JSON, or after a short rate-limit wait (free tier TPM caps).
     // Anything else (long rate limit, missing model, outage) skips to the next free model.
     for (let attempt = 0; attempt < 2; attempt++) {
       const res = await callModel(key, model, messages);
       if (res.ok) return json({ model, attempts: tried.length + 1, usage: res.usage, data: res.data });
-      tried.push(`${model}: ${res.status}`);
+      tried.push(`${model}: ${res.status} ${res.error.replace(/\s+/g, ' ').slice(0, 100)}`);
       if (res.status === 401) return json({ error: 'The model key was rejected.', code: 'bad-key' }, 401);
       if (res.status === 429 && attempt === 0 && res.retryAfter && res.retryAfter <= 8) {
         await new Promise((r) => setTimeout(r, res.retryAfter! * 1000));
