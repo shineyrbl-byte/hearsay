@@ -8,7 +8,7 @@ Compliments ("love it!") and hypotheticals ("I'd totally pay for that") *feel* l
 Hearsay is an AI agent that turns a batch of interview transcripts into a **grounded evidence board** in about a minute.
 Every quote is proven verbatim, fluff weighs zero, and **the founder makes every call, starting with a blind one.**
 
-> Built for the **AI Agents for Founders Challenge (HETIC 2026)**. Runs only on free, open-weight models (Llama on Groq's free tier), or with no AI at all.
+> Built for the **AI Agents for Founders Challenge (HETIC 2026)**. Runs only on free, open-weight models (OpenAI's open-weight gpt-oss on Groq's free tier), or with no AI at all.
 
 **▶ Live demo:** https://hearsay-blue.vercel.app · **🎬 Video:** _coming soon_ · Click **"Load sample interviews"** to try it in 3 minutes.
 
@@ -47,7 +47,7 @@ npm run dev                                         # http://localhost:5173
 
 - No key? Open **⚙ Model settings** and untick AI: **rules-only mode** runs fully offline.
 - Or paste your own free Groq key in settings (kept in your browser only).
-- Self-host the model: set `LLM_BASE_URL` to any OpenAI-compatible server (for example Ollama at `http://localhost:11434/v1`) and `LLM_MODELS=llama3.3`.
+- Self-host the model: set `LLM_BASE_URL` to any OpenAI-compatible server (for example Ollama at `http://localhost:11434/v1`) and `LLM_MODELS=gpt-oss:20b`.
 - Deploy: `vercel` (Hobby, free) with `GROQ_API_KEY` set as an environment variable.
 
 ```bash

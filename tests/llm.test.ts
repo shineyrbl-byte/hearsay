@@ -28,15 +28,15 @@ test('happy path returns model, usage and data', async () => {
   const r = await handler(req(extract));
   const d = await r.json();
   assert.equal(r.status, 200);
-  assert.equal(d.model, 'llama-3.3-70b-versatile');
+  assert.equal(d.model, 'openai/gpt-oss-120b');
   assert.equal(d.usage.total_tokens, 1234);
 });
 
 test('rate limit on primary falls back to the next free model', async () => {
   script = [status(429), ok('{"items":[]}')];
   const d = await (await handler(req(extract))).json();
-  assert.equal(d.model, 'llama-3.1-8b-instant');
-  assert.deepEqual(calls.map((c) => c.model), ['llama-3.3-70b-versatile', 'llama-3.1-8b-instant']);
+  assert.equal(d.model, 'openai/gpt-oss-20b');
+  assert.deepEqual(calls.map((c) => c.model), ['openai/gpt-oss-120b', 'openai/gpt-oss-20b']);
 });
 
 test('invalid JSON gets one retry on the same model', async () => {
@@ -76,7 +76,7 @@ test('parseJsonLoose pulls JSON out of chatty output', () => {
 test('short retry-after on 429 waits and retries the same model', async () => {
   script = [() => new Response('slow down', { status: 429, headers: { 'retry-after': '0.01' } }), ok('{"items":[]}')];
   const d = await (await handler(req(extract))).json();
-  assert.equal(d.model, 'llama-3.3-70b-versatile');
+  assert.equal(d.model, 'openai/gpt-oss-120b');
   assert.equal(calls.length, 2);
 });
 

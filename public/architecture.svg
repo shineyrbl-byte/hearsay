@@ -69,7 +69,7 @@
   <text x="1134" y="285" class="s" text-anchor="middle">JSON retry</text>
   <text x="1134" y="315" class="s" text-anchor="middle">429 wait</text>
   <text x="1134" y="345" class="s" text-anchor="middle">fallback</text>
-  <text x="1134" y="375" class="s" text-anchor="middle">Groq free:</text><text x="1134" y="390" class="s" text-anchor="middle">Llama 3.3 70B</text><text x="1134" y="405" class="s" text-anchor="middle">→ Llama 3.1 8B</text>
+  <text x="1134" y="375" class="s" text-anchor="middle">Groq free:</text><text x="1134" y="390" class="s" text-anchor="middle">gpt-oss-120b</text><text x="1134" y="405" class="s" text-anchor="middle">→ gpt-oss-20b</text>
   <path d="M495 250V236H1076" class="d"/>
   <path d="M685 490V470H1134V452" class="d"/>
   <text x="30" y="625" class="s">No model reachable? Rules-only mode tags quotes with the same explainable keyword rules, fully offline.</text>

@@ -17,7 +17,7 @@
 - **Transcript format:** expects `Speaker: text` lines. Unusual exports may need light clean-up; founder detection can be overridden.
 - **English-first.** Rules and prompts are written for English; other languages work only partially in AI mode and poorly in rules mode.
 - **Rules-only mode is rough.** Keyword rules link quotes to assumptions by shared words and can misjudge stance. The UI says so, and the challenge tools exist for this.
-- **Free-tier limits.** Groq's free tier caps tokens per minute and per day. Long transcripts can trigger rate limits; Hearsay waits briefly, falls back to the 8B model (lower quality), then to rules, and tells the user which happened.
+- **Free-tier limits.** Groq's free tier caps tokens per minute and per day. Long transcripts can trigger rate limits; Hearsay waits briefly, falls back to gpt-oss-20b (lower quality), then to rules, and tells the user which happened.
 - **Fixed weights.** The evidence weights (spent 3, past behaviour 3, workaround 2, pain 1, everything else 0) are a deliberate, simple heuristic inspired by customer-discovery practice. They aren't calibrated on outcome data.
 - **A model can still mislabel a real quote** (for example call it "supports" when it is ironic). The grounding check proves the quote exists, not that the label is right. That's why every tag can be challenged and every quote can be opened in context.
 

@@ -34,7 +34,7 @@ What the time doesn't capture: this manual process is where confirmation bias do
 
 The app measures each session itself (step 5, "Log"): words analysed, quotes tagged, agent run time, and your actual review time from evidence reveal to logged decisions. It compares that with the manual formula above, which lives in `src/report.ts` (`MANUAL`: 200 wpm × 2 passes + 1.5 min per quote + 20 min write-up), so anyone can check or change the assumptions.
 
-On the bundled sample (5 short interviews, 545 words) the formula gives **54 min** of manual synthesis. The Log step shows your own measured time next to it.
+On the bundled sample (5 short interviews, 545 words) the formula gives **54 min** of manual synthesis. The Log step shows your own measured time next to it. In our live test run, the agent pass took **15 seconds** for all 5 interviews (22 quotes admitted, 0 rejected).
 The sample is deliberately short. The saving grows with transcript length, because reading time is the dominant manual cost and the agent's cost barely changes.
 
 ## What we do not claim

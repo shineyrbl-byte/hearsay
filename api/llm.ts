@@ -4,12 +4,12 @@
 export const config = { runtime: 'edge' };
 
 const BASE = process.env.LLM_BASE_URL || 'https://api.groq.com/openai/v1';
-const MODELS = (process.env.LLM_MODELS || 'llama-3.3-70b-versatile,llama-3.1-8b-instant').split(',').map((s) => s.trim());
+const MODELS = (process.env.LLM_MODELS || 'openai/gpt-oss-120b,openai/gpt-oss-20b').split(',').map((s) => s.trim());
 const MAX_CHARS = 60_000;
 
 // Providers retire model IDs. Rather than hard-fail, ask the provider which models exist and pick the best open-weight
 // chat models by preference. Order = quality first, then speed. Non-chat models (speech, guards) are excluded.
-const PREFER = [/llama-3\.3-70b/, /gpt-oss-120b/, /llama-4-maverick/, /llama-4-scout/, /qwen3?-?32b/, /kimi-k2/, /gpt-oss-20b/, /llama-3\.1-8b/, /llama/, /gemma/, /mistral|mixtral/];
+const PREFER = [/gpt-oss-120b/, /llama-3\.3-70b/, /llama-4-maverick/, /llama-4-scout/, /qwen3?-?32b/, /kimi-k2/, /gpt-oss-20b/, /llama-3\.1-8b/, /llama/, /gemma/, /mistral|mixtral/];
 const NOT_CHAT = /whisper|guard|tts|embed|orpheus|playai|compound|vision-only|distil/i;
 let modelCache: { at: number; ids: string[] } | null = null;
 

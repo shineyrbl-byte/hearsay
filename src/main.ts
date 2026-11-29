@@ -111,7 +111,7 @@ function previewHtml(): string {
 function settingsHtml(): string {
   return `<div class="card mt" style="background:var(--paper)">
     <h3>Model settings</h3>
-    <p class="sub">Hearsay runs on <b>free models only</b>: Llama 3.3 70B on Groq's free tier (server key), with a smaller free model as fallback. You can paste your own free Groq key (stored only in this browser), or switch AI off and use the explainable keyword rules.</p>
+    <p class="sub">Hearsay runs on <b>free models only</b>: OpenAI's open-weight gpt-oss-120b on Groq's free tier (server key), with gpt-oss-20b as fallback. If those are ever retired, the server picks the best open model Groq still offers. You can paste your own free Groq key (stored only in this browser), or switch AI off and use the explainable keyword rules.</p>
     <label class="row"><input type="checkbox" data-act="toggleAi" ${S.useAi ? 'checked' : ''}/> Use the AI agent (off = rules only, fully offline)</label>
     <label class="f mt" for="key">Your own Groq key <small>optional, free at console.groq.com, never sent anywhere but our model endpoint</small></label>
     <input type="password" id="key" data-bind="key" value="${esc(S.key)}" placeholder="gsk_..." autocomplete="off" />
@@ -369,7 +369,7 @@ function render() {
       <a class="brand" href="#" data-act="restart"><img src="/icon.svg" alt="" /><h1>Hearsay</h1></a>
       <span class="tag">your customer interviews, cross-examined</span>
       <span class="spacer"></span>
-      <span class="pill ${aiOn ? 'on' : 'off'}">${aiOn ? 'Free AI: Llama 3.3 on Groq' : 'Rules only (offline)'}</span>
+      <span class="pill ${aiOn ? 'on' : 'off'}">${aiOn ? 'Free open-weight AI: gpt-oss on Groq' : 'Rules only (offline)'}</span>
     </header>
     <nav class="steps" aria-label="Progress">${STEPS.map((s) => `<button class="${s.n === S.step ? 'cur' : s.n <= maxStep ? 'done' : ''}" ${s.n <= maxStep && s.n !== S.step ? `data-act="go" data-step="${s.n}"` : 'tabindex="-1"'}><span class="n">${s.n}</span>${s.label}${s.human ? '<span class="human">you</span>' : ''}</button>`).join('')}</nav>
     ${S.error ? `<div class="note err" style="margin-bottom:14px">${esc(S.error)}</div>` : ''}
