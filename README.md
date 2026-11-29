@@ -10,7 +10,7 @@ Every quote is proven verbatim, fluff weighs zero, and **the founder makes every
 
 > Built for the **AI Agents for Founders Challenge (HETIC 2026)**. Runs only on free, open-weight models (OpenAI's open-weight gpt-oss on Groq's free tier), or with no AI at all.
 
-**▶ Live demo:** https://hearsay-blue.vercel.app · **🎬 Video:** _coming soon_ · Click **"Load sample interviews"** to try it in 3 minutes.
+**▶ Live demo:** https://hearsay-blue.vercel.app · **🎬 Video:** https://youtu.be/YLt1oJyHHVw · Click **"Load sample interviews"** to try it in 3 minutes.
 
 ![Architecture](docs/architecture.svg)
 

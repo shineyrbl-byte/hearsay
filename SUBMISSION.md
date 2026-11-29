@@ -9,7 +9,7 @@
 **Links**
 - Try it (free, no account): https://hearsay-blue.vercel.app — click **Load sample interviews**
 - Code: https://github.com/shineyrbl-byte/hearsay
-- Video: _paste YouTube link_
+- Video: https://youtu.be/YLt1oJyHHVw (public, 2:33)
 
 **Image gallery (from ~/Downloads, in order):** hearsay-1-cover, 2-problem, 3-blind-call, 4-evidence-board, 5-hypotheticals-zero, 6-challenge, 7-mirror-trace, 8-decide, 9-log-questions, 10-architecture
 
