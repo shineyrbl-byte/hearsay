@@ -86,6 +86,7 @@ function viewInputs(): string {
       </div>
     </div>
     <div class="mt" id="preview">${previewHtml()}</div>
+    <p class="muted" style="margin:8px 0 0">🔒 Nothing is stored. ${S.useAi ? 'In AI mode, each interview is sent to a free Groq-hosted model to pull out quotes.' : 'Rules-only mode: nothing leaves your browser.'} Only paste interviews you have consent to use, and consider removing surnames and contact details.</p>
     <div class="row mt">
       <button class="btn" data-act="sample">Load sample interviews</button>
       <button class="btn ghost" data-act="settings">⚙ Model settings</button>

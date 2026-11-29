@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 640" font-family="Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#1d2a44"/></marker>
+    <style>
+      .box{fill:#fffdf8;stroke:#1d2a44;stroke-width:1.6}
+      .human{fill:#fff4c2;stroke:#b7791f;stroke-width:2.2}
+      .ai{fill:#e8edff;stroke:#3b5bdb;stroke-width:1.8}
+      .code{fill:#e3f3e9;stroke:#2f8f5b;stroke-width:1.8}
+      .t{font-size:15px;font-weight:700;fill:#1d2a44}
+      .s{font-size:12px;fill:#4a5570}
+      .l{stroke:#1d2a44;stroke-width:1.6;fill:none;marker-end:url(#ar)}
+      .d{stroke:#7c8499;stroke-width:1.4;fill:none;stroke-dasharray:5 4;marker-end:url(#ar)}
+      .h{font-size:13px;font-weight:700;fill:#7c8499;letter-spacing:.06em}
+    </style>
+  </defs>
+  <rect width="1200" height="640" fill="#f6f1e6"/>
+  <text x="30" y="40" font-size="24" font-weight="700" fill="#1d2a44" font-family="Georgia, serif">Hearsay architecture</text>
+  <text x="30" y="62" class="s">Browser app (Vite + TypeScript) · one Vercel edge function · free models only · nothing stored server-side</text>
+
+  <!-- legend -->
+  <rect x="820" y="24" width="18" height="14" class="human"/><text x="845" y="36" class="s">Human checkpoint</text>
+  <rect x="960" y="24" width="18" height="14" class="ai"/><text x="985" y="36" class="s">Free LLM</text>
+  <rect x="1060" y="24" width="18" height="14" class="code"/><text x="1085" y="36" class="s">Deterministic code</text>
+
+  <text x="30" y="105" class="h">BROWSER</text>
+  <!-- row 1 -->
+  <rect x="30" y="120" width="190" height="80" rx="12" class="box"/><text x="45" y="148" class="t">1. Inputs</text><text x="45" y="168" class="s">Assumptions +</text><text x="45" y="184" class="s">pasted transcripts</text>
+  <rect x="260" y="120" width="190" height="80" rx="12" class="code"/><text x="275" y="148" class="t">Parser</text><text x="275" y="168" class="s">interviews, turns,</text><text x="275" y="184" class="s">founder detection</text>
+  <rect x="490" y="120" width="210" height="80" rx="12" class="human"/><text x="505" y="148" class="t">2. Blind call ✋</text><text x="505" y="168" class="s">founder locks gut verdicts</text><text x="505" y="184" class="s">BEFORE seeing any output</text>
+
+  <path d="M220 160H258" class="l"/><path d="M450 160H488" class="l"/>
+
+  <!-- parallel agent -->
+  <path d="M355 200V290H398" class="d"/>
+  <text x="340" y="275" class="s" text-anchor="end">runs in parallel,</text><text x="340" y="291" class="s" text-anchor="end">hidden from you</text>
+  <rect x="400" y="250" width="190" height="80" rx="12" class="ai"/><text x="415" y="278" class="t">Extract (×N)</text><text x="415" y="298" class="s">quote, type, stance,</text><text x="415" y="314" class="s">assumption, why</text>
+  <rect x="630" y="250" width="200" height="80" rx="12" class="code"/><text x="645" y="278" class="t">Grounding check</text><text x="645" y="298" class="s">verbatim in a customer</text><text x="645" y="314" class="s">turn, or rejected</text>
+  <rect x="870" y="250" width="190" height="80" rx="12" class="code"/><text x="885" y="278" class="t">Rule guard</text><text x="885" y="298" class="s">"I'd", "love it" can't</text><text x="885" y="314" class="s">be strong evidence</text>
+  <path d="M590 290H628" class="l"/><path d="M830 290H868" class="l"/>
+
+  <rect x="870" y="370" width="190" height="80" rx="12" class="code"/><text x="885" y="398" class="t">Scoring</text><text x="885" y="418" class="s">visible weights:</text><text x="885" y="434" class="s">spent 3 · past 3 · 0 for fluff</text>
+  <path d="M965 330V368" class="l"/>
+
+  <rect x="580" y="370" width="250" height="80" rx="12" class="box"/><text x="595" y="398" class="t">3. Evidence board</text><text x="595" y="418" class="s">gut vs evidence, maths, caveats,</text><text x="595" y="434" class="s">interviewer mirror, agent trace</text>
+  <path d="M868 410H832" class="l"/>
+  <path d="M610 200V368" class="d"/>
+  <text x="618" y="222" class="s">unlocks</text>
+
+  <rect x="290" y="370" width="250" height="80" rx="12" class="human"/><text x="305" y="398" class="t">Challenge tags ✋</text><text x="305" y="418" class="s">change type / stance / link,</text><text x="305" y="434" class="s">remove; scores recompute live</text>
+  <path d="M578 400H542" class="l"/><path d="M542 425H578" class="l"/>
+
+  <rect x="290" y="490" width="250" height="80" rx="12" class="human"/><text x="305" y="518" class="t">4. Decide ✋</text><text x="305" y="538" class="s">accept · override (reason req.)</text><text x="305" y="554" class="s">· needs more interviews</text>
+  <path d="M415 450V488" class="l"/>
+
+  <rect x="580" y="490" width="210" height="80" rx="12" class="ai"/><text x="595" y="518" class="t">Next questions</text><text x="595" y="538" class="s">aimed at weakest</text><text x="595" y="554" class="s">assumptions</text>
+  <rect x="830" y="490" width="200" height="80" rx="12" class="code"/><text x="845" y="518" class="t">Self-check + repair</text><text x="845" y="538" class="s">leading-question rules;</text><text x="845" y="554" class="s">1 repair, then flag</text>
+  <path d="M540 530H578" class="l"/><path d="M790 530H828" class="l"/>
+
+  <rect x="30" y="490" width="220" height="80" rx="12" class="box"/><text x="45" y="518" class="t">5. Decision log</text><text x="45" y="538" class="s">Markdown: gut, evidence,</text><text x="45" y="554" class="s">decision + reason, quotes</text>
+  <path d="M290 530H252" class="l"/>
+  <path d="M1030 530H1060V590H140V572" class="d"/>
+
+  <!-- server -->
+  <text x="1078" y="105" class="h">VERCEL EDGE</text>
+  <rect x="1078" y="120" width="112" height="330" rx="12" class="box"/>
+  <text x="1134" y="160" class="t" text-anchor="middle">/api</text><text x="1134" y="178" class="t" text-anchor="middle">/llm</text>
+  <text x="1134" y="210" class="s" text-anchor="middle">server-side</text><text x="1134" y="225" class="s" text-anchor="middle">prompts</text>
+  <text x="1134" y="255" class="s" text-anchor="middle">size cap</text>
+  <text x="1134" y="285" class="s" text-anchor="middle">JSON retry</text>
+  <text x="1134" y="315" class="s" text-anchor="middle">429 wait</text>
+  <text x="1134" y="345" class="s" text-anchor="middle">fallback</text>
+  <text x="1134" y="375" class="s" text-anchor="middle">Groq free:</text><text x="1134" y="390" class="s" text-anchor="middle">Llama 3.3 70B</text><text x="1134" y="405" class="s" text-anchor="middle">→ Llama 3.1 8B</text>
+  <path d="M495 250V236H1076" class="d"/>
+  <path d="M685 490V470H1134V452" class="d"/>
+  <text x="30" y="625" class="s">No model reachable? Rules-only mode tags quotes with the same explainable keyword rules, fully offline.</text>
+</svg>

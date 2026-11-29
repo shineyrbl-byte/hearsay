@@ -2,21 +2,73 @@
 
 **Your customer interviews, cross-examined.**
 
-Founders spend hours re-reading customer-discovery transcripts, and still mostly hear what they hoped to hear.
-Compliments ("love it!") and hypotheticals ("I'd totally pay for that") feel like validation but are not evidence.
-Hearsay turns a batch of interview transcripts into an evidence board in minutes, while the founder keeps every decision.
+After a round of customer-discovery interviews, founders spend hours re-reading transcripts, and still mostly hear what they hoped to hear.
+Compliments ("love it!") and hypotheticals ("I'd totally pay for that") *feel* like validation but aren't evidence.
 
-> Built for the **AI Agents for Founders Challenge (HETIC 2026)**. Runs only on free models (Groq free tier, or no AI at all).
+Hearsay is an AI agent that turns a batch of interview transcripts into a **grounded evidence board** in about a minute.
+Every quote is proven verbatim, fluff weighs zero, and **the founder makes every call, starting with a blind one.**
+
+> Built for the **AI Agents for Founders Challenge (HETIC 2026)**. Runs only on free, open-weight models (Llama on Groq's free tier), or with no AI at all.
+
+**▶ Live demo:** _coming soon_ · **🎬 Video:** _coming soon_ · Click **"Load sample interviews"** to try it in 3 minutes.
+
+![Architecture](docs/architecture.svg)
 
 ## How it works
 
-1. **Assumptions + transcripts.** List what you believe ("Freelance designers lose 2+ hours a week chasing invoices"), paste interviews.
-2. **🧑‍⚖️ Checkpoint 1: the blind call.** Before seeing any AI output, you record your gut verdict for each assumption. No anchoring.
-3. **Agent pass.** Every interviewee quote is tagged (past behaviour, money/time spent, workaround, pain, compliment, hypothetical) and linked to an assumption.
-4. **Grounding check.** A quote that is not verbatim in the transcript is discarded, and the count is shown. The model cannot invent evidence.
-5. **Deterministic verdicts.** Code, not the model, scores each assumption with visible weights (compliments and hypotheticals weigh 0).
-6. **Interviewer mirror.** Rules flag your leading, pitching and hypothetical questions, and your share of talk time.
-7. **🧑‍⚖️ Checkpoint 2: gut vs evidence.** Where your gut and the evidence disagree, you must accept, override (with a written reason) or mark "needs more data".
-8. **Outputs.** A decision log (Markdown) and a next-interview script aimed at your weakest assumptions, checked against the same leading-question rules.
+| Step | Who | What happens |
+|---|---|---|
+| 1. Inputs | Founder | List assumptions ("Freelance designers lose 2+ hours a month chasing late payments"), paste transcripts. |
+| 2. **Blind call** ✋ | Founder | Record a gut verdict per assumption **before seeing any output**. Meanwhile the agent works in the background, hidden. |
+| Agent pass | Free LLM | Per interview: extract interviewee quotes with type, stance, linked assumption and a one-line rationale. |
+| Grounding check | Code | Quotes that are not verbatim in an interviewee turn are **rejected** (and listed). Founder words can't be evidence. |
+| Rule guard | Code | The model cannot upgrade "I'd pay" or "love it" into strong evidence. |
+| Scoring | Code | Visible weights: money/time spent 3, past behaviour 3, workaround 2, pain 1, **compliments/hypotheticals/requests 0**. |
+| 3. Evidence board | Founder | Gut vs evidence per assumption, the maths, caveats, the interviewer mirror (leading/pitching questions, talk-time), agent trace. **Challenge any tag.** |
+| 4. **Decide** ✋ | Founder | Accept, **override with a written reason**, or "needs more interviews". Clashes come first. |
+| 5. Log | Agent + founder | Markdown decision log and a next-interview script aimed at the weakest assumptions, self-checked against the leading-question rules. |
 
-_Work in progress: docs, architecture diagram, AI disclosure and time-saved report land as the build progresses._
+## Hackathon documents
+
+- 📐 [Architecture diagram](docs/architecture.svg)
+- 🤖 [AI Disclosure Statement](docs/AI_DISCLOSURE.md): models, providers, roles, plans, calls and tokens per run
+- ⏱️ [Time-Saved Report](docs/TIME_SAVED.md): ~5 h → ~30 min per batch of 5 interviews, measured in-app every run
+- 🧑‍⚖️ [Human Judgment](docs/HUMAN_JUDGMENT.md): what the agent does, what the human decides, and why
+- 🛡️ [Responsible AI](docs/RESPONSIBLE_AI.md): data, privacy, limitations, bias, failure cases
+
+## Run it yourself (free)
+
+```bash
+git clone https://github.com/shineyrbl-byte/hearsay && cd hearsay
+npm install
+echo "GROQ_API_KEY=gsk_your_free_key" > .env.local   # free at https://console.groq.com, no card
+npm run dev                                         # http://localhost:5173
+```
+
+- No key? Open **⚙ Model settings** and untick AI: **rules-only mode** runs fully offline.
+- Or paste your own free Groq key in settings (kept in your browser only).
+- Self-host the model: set `LLM_BASE_URL` to any OpenAI-compatible server (for example Ollama at `http://localhost:11434/v1`) and `LLM_MODELS=llama3.3`.
+- Deploy: `vercel` (Hobby, free) with `GROQ_API_KEY` set as an environment variable.
+
+```bash
+npm test        # parser, rules, grounding, scoring, model endpoint (stubbed) tests
+npm run build   # type-check + production build
+```
+
+## Project layout
+
+```
+api/llm.ts         edge function: server-side prompts, free-model fallback chain, JSON retry, rate-limit wait
+src/parse.ts       transcript parser (interviews, turns, founder detection, talk share)
+src/rules.ts       explainable rules: interviewer mirror + rule tagger + rule guard
+src/grounding.ts   verbatim-quote check, founder-word rejection, hypothetical downgrade
+src/score.ts       deterministic verdicts, caveats, gut-vs-evidence gap
+src/agent.ts       agent loop: extract → ground → score; questions → self-check → repair; trace
+src/report.ts      decision log + time-saved formula
+src/main.ts        UI (two human checkpoints)
+src/sample.ts      fictional demo interviews (with deliberate traps)
+```
+
+## License
+
+MIT. AI-assisted building declared in [docs/AI_DISCLOSURE.md](docs/AI_DISCLOSURE.md).
