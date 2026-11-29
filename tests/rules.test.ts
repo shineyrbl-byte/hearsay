@@ -45,3 +45,9 @@ test('ruleTag only tags customer turns', () => {
   const tags = ruleTag(ivs, []);
   assert.deepEqual(tags.map((t) => t.type), ['past_behavior', 'compliment']);
 });
+
+test('"never paid" is not a negation of the pain; "pay on time" is', () => {
+  assert.equal(ruleStance('One client never paid at all and we lost €2,400.', 'spent'), 'supports');
+  assert.equal(ruleStance('Most of my clients pay on time.', 'past_behavior'), 'contradicts');
+  assert.equal(ruleStance("I don't mind at all.", 'pain'), 'contradicts');
+});

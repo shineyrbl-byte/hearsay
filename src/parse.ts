@@ -3,7 +3,7 @@ import type { Interview, Turn } from './types.ts';
 
 const SEPARATOR = /^\s*(?:#{2,}|={3,}|-{3,})\s*(.*?)\s*(?:={3,}|-{3,})?\s*$/;
 // "[00:01:23] Maya: text", "Maya (00:12): text", "Q: text", "**Founder:** text"
-const TURN = /^\s*(?:\[?\(?\d{1,2}:\d{2}(?::\d{2})?\)?\]?\s*)?\**([A-Za-z][\w .'-]{0,30}?)\**\s*(?:\(\d{1,2}:\d{2}(?::\d{2})?\))?\s*:\**\s+(.*)$/;
+const TURN = /^\s*(?:\[?\(?\d{1,2}:\d{2}(?::\d{2})?\)?\]?\s*)?\**(\p{L}[\p{L}\p{N}_ .'-]{0,30}?)\**\s*(?:\(\d{1,2}:\d{2}(?::\d{2})?\))?\s*:\**\s+(.*)$/u;
 const FOUNDER_HINTS = /^(q|interviewer|me|founder|i|host|us|we)$/i;
 
 export function splitInterviews(raw: string): { title: string; body: string }[] {

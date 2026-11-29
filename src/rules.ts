@@ -50,7 +50,7 @@ export const EVIDENCE_RULES: { type: EvidenceType; re: RegExp }[] = [
   { type: 'pain', re: /\b(frustrat\w*|annoy\w*|hate|nightmare|painful|pain in|waste of|stress\w*|drives me (?:crazy|nuts)|headache|awful|the worst)\b/i },
 ];
 
-const NEGATION = /\b(never|not really|don'?t|doesn'?t|isn'?t|wasn'?t|no (?:problem|issue|big deal)|it'?s fine|not a (?:problem|big deal|priority)|rarely|honestly no)\b/i;
+const NEGATION = /\b(not really|never really|don'?t mind|doesn'?t bother|(?:isn'?t|wasn'?t|not) (?:a|really a) (?:problem|big deal|priority|issue)|no big deal|it'?s fine|(?:are|is) fine|rarely|can'?t remember|(?:pay|paid) on time|handles it|honestly no)\b/i;
 
 export function sentences(text: string): string[] {
   return text.split(/(?<=[.!?])\s+(?=[A-Z"'(])/).map((s) => s.trim()).filter((s) => s.length > 2);

@@ -46,3 +46,8 @@ test('talk share counts founder words', () => {
   const [c] = parseTranscripts('A: one two?\nB: three four five six seven eight');
   assert.equal(talkShare(c), 0.25);
 });
+
+test('accented speaker names are speakers, not continuation lines', () => {
+  const [c] = parseTranscripts('Me: Last late payment?\nAïcha: September, six weeks late.\nJosé María: Same here.');
+  assert.deepEqual(c.turns.map((t) => t.speaker), ['Me', 'Aïcha', 'José María']);
+});
