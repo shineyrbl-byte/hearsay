@@ -1,6 +1,7 @@
 # Devpost submission: AI Agents for Founders Challenge (HETIC 2026)
 
-> Deadline: **18 Dec 2026, 5:00 PM Paris** (19 Dec, 3:30 AM IST). Team of 2 to 4 required: add your teammate(s) on Devpost.
+> ✅ **Submitted on Devpost 29 Nov 2026.** Judging 19 Dec 2026 to 8 Jan 2027; winners announced the week of 11 Jan 2027.
+> Uploaded file: `hearsay-submission.zip` (combined PDF of all required documents + architecture diagram + README).
 
 **Project name:** Hearsay
 

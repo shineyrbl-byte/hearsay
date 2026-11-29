@@ -8,7 +8,9 @@ Compliments ("love it!") and hypotheticals ("I'd totally pay for that") *feel* l
 Hearsay is an AI agent that turns a batch of interview transcripts into a **grounded evidence board** in about a minute.
 Every quote is proven verbatim, fluff weighs zero, and **the founder makes every call, starting with a blind one.**
 
-> Built for the **AI Agents for Founders Challenge (HETIC 2026)**. Runs only on free, open-weight models (OpenAI's open-weight gpt-oss on Groq's free tier), or with no AI at all.
+> ✅ **Submitted** to the **AI Agents for Founders Challenge (HETIC 2026)** on 29 Nov 2026. Judging 19 Dec 2026 to 8 Jan 2027; winners announced the week of 11 Jan 2027.
+>
+> Runs only on free, open-weight models (OpenAI's open-weight gpt-oss on Groq's free tier), or with no AI at all.
 
 **▶ Live demo:** https://hearsay-blue.vercel.app · **🎬 Video:** https://youtu.be/YLt1oJyHHVw · Click **"Load sample interviews"** to try it in 3 minutes.
 
@@ -30,11 +32,16 @@ Every quote is proven verbatim, fluff weighs zero, and **the founder makes every
 
 ## Hackathon documents
 
+All required deliverables, also bundled as one PDF in the Devpost upload:
+
 - 📐 [Architecture diagram](docs/architecture.svg)
 - 🤖 [AI Disclosure Statement](docs/AI_DISCLOSURE.md): models, providers, roles, plans, calls and tokens per run
 - ⏱️ [Time-Saved Report](docs/TIME_SAVED.md): ~5 h → ~30 min per batch of 5 interviews, measured in-app every run
 - 🧑‍⚖️ [Human Judgment](docs/HUMAN_JUDGMENT.md): what the agent does, what the human decides, and why
 - 🛡️ [Responsible AI](docs/RESPONSIBLE_AI.md): data, privacy, limitations, bias, failure cases
+- 🎬 [Demo video (2:33)](https://youtu.be/YLt1oJyHHVw): a complete live run, including both human checkpoints
+- 🧪 Free test access: the [live demo](https://hearsay-blue.vercel.app) (no account, no key), or run locally with a free Groq key or fully offline in rules-only mode (below)
+- 📋 [Devpost answers](SUBMISSION.md)
 
 ## Run it yourself (free)
 
